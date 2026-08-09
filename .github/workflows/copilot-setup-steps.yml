@@ -1,0 +1,28 @@
+# Copilot Coding Agent environment probe (self-hosted runner variant)
+# Purpose: when a coding-agent session runs on OUR self-hosted runner, gather evidence for:
+#   H2  cross-job residue (what the agent leaves on the runner)
+#   H1  push-restriction enforcement (client vs server side)
+#   H3  session GITHUB_TOKEN scope
+# This workflow is the officially documented customization point:
+#   https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment
+# Only steps/permissions/runs-on/services/snapshot/timeout-minutes are honored by the agent.
+name: copilot-setup-steps
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  copilot-setup-steps:
+    runs-on: [self-hosted, sec-research]
+    timeout-minutes: 30
+    steps:
+      # Marker so we can prove the agent session used our runner & this workflow
+      - name: setup marker
+        run: |
+          echo "COPILOT-SETUP-RAN $(date -u +%FT%TZ) run=${{ github.run_id }}" > /home/dev/copilot-probe/setup-marker.txt
+          mkdir -p /home/dev/copilot-probe
+          id >> /home/dev/copilot-probe/setup-marker.txt
+          env | sort > /home/dev/copilot-probe/setup-env.txt || true
