@@ -1,5 +1,5 @@
 name: artifact-probe2-crafted
-on: [push]
+on: [workflow_dispatch]
 permissions: {}
 jobs:
   upload-crafted:

@@ -1,5 +1,5 @@
 name: probe4-cache-tar-traversal
-on: [push]
+on: [workflow_dispatch]
 permissions: {}
 jobs:
   save-crafted-cache:

@@ -22,7 +22,7 @@ async function main() {
   log("key:", key, "version:", version);
 
   const data = fs.readFileSync(archivePath);
-  log("archive bytes:", data.length);
+  log("archive bytes:", data.length, "sha256:", crypto.createHash("sha256").update(data).digest("hex"));
 
   async function post(ep, body) {
     const r = await fetch(base + ep, {

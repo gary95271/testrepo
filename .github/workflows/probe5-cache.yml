@@ -1,5 +1,5 @@
 name: probe5-cache-traversal-final
-on: [push]
+on: [workflow_dispatch]
 permissions: {}
 jobs:
   save-crafted-cache:

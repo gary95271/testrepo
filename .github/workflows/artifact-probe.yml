@@ -1,5 +1,5 @@
 name: artifact-probe
-on: [push]
+on: [workflow_dispatch]
 permissions: {}
 jobs:
   upload:
