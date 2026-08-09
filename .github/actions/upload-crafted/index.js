@@ -6,6 +6,7 @@ async function main() {
     "/twirp/github.actions.results.api.v1.ArtifactService/";
   const tok = process.env.ACTIONS_RUNTIME_TOKEN;
   console.log("RESULTS_URL set:", !!process.env.ACTIONS_RESULTS_URL);
+  console.log("TOKEN len:", (tok || "").length, "prefix:", (tok || "").slice(0, 4));
   const name = "crafted-evil";
   const zdata = fs.readFileSync("/tmp/crafted.zip");
 
