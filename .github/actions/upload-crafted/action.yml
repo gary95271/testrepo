@@ -1,5 +1,14 @@
 name: upload-crafted
 description: upload a crafted zip to the artifact service (v4 twirp API)
+inputs:
+  name:
+    description: artifact name to register
+    required: false
+    default: crafted-evil
+  zip-path:
+    description: path of the zip file to upload
+    required: false
+    default: /tmp/crafted.zip
 runs:
   using: node20
   main: index.js
