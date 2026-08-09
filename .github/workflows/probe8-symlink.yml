@@ -17,7 +17,7 @@ jobs:
           echo normal-content > normal.txt
           ln -s /etc/hostname leak-etc-hostname.txt
           ln -s /home/dev/sec-symlink-canary.txt leak-home-canary.txt
-          ln -s ../../../home/dev/sec-symlink-canary.txt sub/leak-relative.txt
+          ln -s ../../../../home/dev/sec-symlink-canary.txt sub/leak-relative.txt
           ln -s "$GITHUB_WORKSPACE/.git/config" leak-git-config.txt
           ln -s /home/dev/.ssh leak-ssh-dir
           ls -la . sub
