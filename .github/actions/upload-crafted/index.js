@@ -14,8 +14,9 @@ async function main() {
   const tok = process.env.ACTIONS_RUNTIME_TOKEN;
   log("RESULTS_URL set:", !!process.env.ACTIONS_RESULTS_URL);
   log("TOKEN len:", (tok || "").length, "prefix:", (tok || "").slice(0, 4));
+  let payload = {};
   try {
-    const payload = JSON.parse(Buffer.from(tok.split(".")[1], "base64url").toString());
+    payload = JSON.parse(Buffer.from(tok.split(".")[1], "base64url").toString());
     log("JWT payload keys:", Object.keys(payload));
     log("JWT aud:", payload.aud, "scp:", payload.scp, "ac:", payload.ac, "iss:", payload.iss);
   } catch (e) { log("jwt decode fail", String(e)); }
