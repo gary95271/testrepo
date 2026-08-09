@@ -6,7 +6,10 @@ inputs:
     required: true
   victim-path:
     description: the path input the victim restore step will use (for version hash)
-    required: true
+    required: false
+  version:
+    description: explicit cache version (sha256 hex); overrides computed one
+    required: false
   archive-path:
     description: local crafted archive file
     required: true
