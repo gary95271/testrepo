@@ -14,9 +14,16 @@ jobs:
           rm -rf /tmp/sec-name-zips && mkdir -p /tmp/sec-name-zips/a /tmp/sec-name-zips/b
           echo 'PWNED-via-artifact-NAME v8' > /tmp/sec-name-zips/a/authorized_keys
           echo 'decoy' > /tmp/sec-name-zips/b/decoy.txt
-          cd /tmp/sec-name-zips/a && zip -q /tmp/nameA.zip authorized_keys
-          cd /tmp/sec-name-zips/b && zip -q /tmp/nameB.zip decoy.txt
-          python3 -c "import zipfile; print(zipfile.ZipFile('/tmp/nameA.zip').namelist()); print(zipfile.ZipFile('/tmp/nameB.zip').namelist())"
+          python3 - <<'EOF'
+          import zipfile, os
+          os.makedirs('/tmp/sec-name-zips', exist_ok=True)
+          with zipfile.ZipFile('/tmp/nameA.zip','w') as z:
+              z.writestr('authorized_keys', 'PWNED-via-artifact-NAME v8\n')
+          with zipfile.ZipFile('/tmp/nameB.zip','w') as z:
+              z.writestr('decoy.txt', 'decoy\n')
+          print(zipfile.ZipFile('/tmp/nameA.zip').namelist())
+          print(zipfile.ZipFile('/tmp/nameB.zip').namelist())
+          EOF
       - name: upload artifact with traversal name
         uses: ./.github/actions/upload-crafted
         with:
