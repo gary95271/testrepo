@@ -1,5 +1,5 @@
 name: probe6-cache-final-clean
-on: [push]
+on: [workflow_dispatch]
 permissions: {}
 jobs:
   save-crafted-cache:
