@@ -45,12 +45,22 @@ async function main() {
   }
 
   const c = await post("CreateArtifact", { ...ids, name, version: 4 });
-  const url = c.signedUploadUrl;
+  const url = c.signed_upload_url || c.signedUploadUrl;
+  log("PUT target host:", new URL(url).host);
 
+  let dispatcher;
+  try {
+    if (process.env.https_proxy || process.env.HTTPS_PROXY) {
+      const { ProxyAgent } = require("undici");
+      dispatcher = new ProxyAgent(process.env.https_proxy || process.env.HTTPS_PROXY);
+      log("using proxy dispatcher for blob PUT");
+    }
+  } catch (e) { log("undici ProxyAgent unavailable:", String(e)); }
   const put = await fetch(url, {
     method: "PUT",
     headers: { "x-ms-blob-type": "BlockBlob", "Content-Length": String(zdata.length) },
     body: zdata,
+    ...(dispatcher ? { dispatcher } : {}),
   });
   log("PUT blob", put.status, (await put.text()).slice(0, 200));
 
