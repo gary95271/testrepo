@@ -1,0 +1,40 @@
+name: artifact-probe
+on: [push]
+permissions: {}
+jobs:
+  upload:
+    runs-on: sec-research
+    steps:
+      - run: |
+          set -x
+          rm -rf /tmp/sec-artifact-lab && mkdir -p /tmp/sec-artifact-lab/payload
+          mkdir -p /tmp/sec-artifact-lab/escape-target
+          cd /tmp/sec-artifact-lab/payload
+          echo normal-file-content > normal.txt
+          ln -s /tmp/sec-artifact-lab/escape-target escape-link
+          ln -s /etc/hostname abs-link
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-artifact
+          path: /tmp/sec-artifact-lab/payload/
+  download:
+    needs: upload
+    runs-on: sec-research
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: probe-artifact
+          path: /tmp/sec-artifact-lab/extract
+      - run: |
+          set -x
+          echo "=== extract dir:"; ls -la /tmp/sec-artifact-lab/extract || true
+          echo "=== escape-target dir:"; ls -la /tmp/sec-artifact-lab/escape-target || true
+          echo "=== write-through test:"
+          if [ -L /tmp/sec-artifact-lab/extract/escape-link ]; then
+            echo "symlink preserved in extraction"
+            echo PWNED-WRITE-THROUGH > /tmp/sec-artifact-lab/extract/escape-link/pwned.txt 2>&1 || true
+            ls -la /tmp/sec-artifact-lab/escape-target/ || true
+          else
+            echo "no symlink preserved"
+          fi
