@@ -4,6 +4,8 @@ permissions: {}
 jobs:
   upload-crafted:
     runs-on: sec-research
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - name: upload crafted zip via artifact service
