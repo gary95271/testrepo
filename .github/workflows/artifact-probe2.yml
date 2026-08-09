@@ -16,16 +16,16 @@ jobs:
     steps:
       - run: |
           set -x
-          rm -rf /tmp/sec-artifact-lab2 && mkdir -p /tmp/sec-artifact-lab2/escape-target
+          rm -rf /tmp/sec-artifact-lab3 && mkdir -p /tmp/sec-artifact-lab3/escape-target
       - uses: actions/download-artifact@v4
         with:
           name: crafted-evil
-          path: /tmp/sec-artifact-lab2/extract
+          path: /tmp/sec-artifact-lab3/extract
       - run: |
           set -x
-          echo "=== extract tree:"; find /tmp/sec-artifact-lab2/extract -exec ls -ld {} \; 2>/dev/null
+          echo "=== extract tree:"; find /tmp/sec-artifact-lab3/extract -exec ls -ld {} \; 2>/dev/null
           echo "=== escapes? :"
-          ls -la /tmp/sec-artifact-lab2/ 2>/dev/null
-          ls -la /tmp/crafted-escape.txt /tmp/sec-artifact-lab2/crafted-escape.txt /tmp/sec-artifact-lab2/abs-escape.txt 2>/dev/null
-          ls -la /tmp/sec-artifact-lab2/escape-target/ 2>/dev/null
-          echo "=== symlink check:"; [ -L /tmp/sec-artifact-lab2/extract/crafted-link ] && echo "SYMLINK PRESERVED" || echo "no symlink"
+          ls -la /tmp/sec-artifact-lab3/ 2>/dev/null
+          ls -la /tmp/crafted-escape.txt /tmp/sec-artifact-lab3/crafted-escape.txt /tmp/sec-artifact-lab3/abs-escape.txt 2>/dev/null
+          ls -la /tmp/sec-artifact-lab3/escape-target/ 2>/dev/null
+          echo "=== symlink check:"; [ -L /tmp/sec-artifact-lab3/extract/crafted-link ] && echo "SYMLINK PRESERVED" || echo "no symlink"
