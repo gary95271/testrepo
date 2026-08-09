@@ -1,0 +1,1 @@
+{"name":"victim","version":"1.0.0","dependencies":{"lib1":"file:vendor/lib","lib2":"file:../../sibling-repo"}}
