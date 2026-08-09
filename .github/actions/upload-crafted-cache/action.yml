@@ -1,0 +1,15 @@
+name: upload-crafted-cache
+description: upload a crafted archive to the cache service (v2 twirp API)
+inputs:
+  key:
+    description: cache key to reserve
+    required: true
+  victim-path:
+    description: the path input the victim restore step will use (for version hash)
+    required: true
+  archive-path:
+    description: local crafted archive file
+    required: true
+runs:
+  using: node20
+  main: index.js
