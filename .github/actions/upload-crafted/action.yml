@@ -1,0 +1,5 @@
+name: upload-crafted
+description: upload a crafted zip to the artifact service (v4 twirp API)
+runs:
+  using: node20
+  main: index.js
