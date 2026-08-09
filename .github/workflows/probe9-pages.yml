@@ -1,0 +1,42 @@
+name: probe9-pages-deref
+on: [push]
+permissions: {}
+jobs:
+  pages-upload:
+    runs-on: sec-research
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: build fake site with out-of-scope symlinks
+        run: |
+          set -x
+          mkdir -p _site/sub
+          echo PUBLIC > _site/index.html
+          ln -s /home/dev/pages-canary/abs-secret.txt _site/abs-link.html
+          ln -s /home/dev/pages-canary/canary-tree _site/dir-link
+          ln -s "$GITHUB_WORKSPACE/.git/config" _site/git-config.html
+          echo ROOT-HIDDEN > _site/.env
+          ls -la _site
+      - name: upload via REAL upload-pages-artifact@main
+        uses: actions/upload-pages-artifact@main
+        with:
+          path: _site
+          name: probe9-pages
+      - name: download back
+        uses: actions/download-artifact@v5
+        with:
+          name: probe9-pages
+          path: dl
+      - name: evidence
+        run: |
+          OUT=/home/dev/pages-canary/e2e-result.txt
+          {
+            echo "== zip contents =="; ls -la dl/
+            echo "== tar members =="; tar -tf dl/artifact.tar
+            echo "== abs-link.html content =="; tar -xOf dl/artifact.tar ./abs-link.html || echo MISSING
+            echo "== dir-link/secret.txt content =="; tar -xOf dl/artifact.tar ./dir-link/secret.txt || echo MISSING
+            echo "== git-config.html creds check =="; tar -xOf dl/artifact.tar ./git-config.html 2>/dev/null | grep -c "extraheader" || echo "MISSING-or-no-creds"
+            echo "== root .env member count (expect 0 = excluded) =="; tar -tf dl/artifact.tar | grep -c "env" || true
+            echo "== canary values expected =="; cat /home/dev/pages-canary/abs-secret.txt /home/dev/pages-canary/canary-tree/secret.txt
+          } > "$OUT" 2>&1
