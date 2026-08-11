@@ -1,0 +1,8 @@
+{
+  "name": "victim-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "$(id>/tmp/pwn-dependabot-e2e)": "github:gary95271/testrepo#fixture-dep"
+  }
+}
